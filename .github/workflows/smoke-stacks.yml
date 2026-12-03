@@ -17,20 +17,22 @@ on:
 
 jobs:
   smoke:
+    name: Data and Technology-Stack Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.x'
 
-      - name: Validate CSV structure
+      - name: Validate CSV data structure
         run: python3 scripts/validate-csv.py
 
-      - name: Run domain smoke test
+      - name: Run domain smoke check
         run: bash scripts/smoke-domains.sh
 
-      - name: Run stack smoke test
+      - name: Run technology-stack smoke check
         run: bash scripts/smoke-stacks.sh
